@@ -36,6 +36,7 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URI || 'file:./wedding-invitation.db',
     },
+    push: true,
   }),
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
