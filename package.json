@@ -5,7 +5,7 @@
     "type": "module",
     "scripts": {
         "dev": "next dev --port 3001 --hostname 127.0.0.1",
-        "build": "payload generate:types && next build",
+        "build": "payload generate:types && next build --webpack",
         "start": "node server.js",
         "generate:importmap": "NODE_OPTIONS=--no-deprecation payload generate:importmap",
         "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
