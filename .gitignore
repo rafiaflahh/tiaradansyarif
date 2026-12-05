@@ -30,3 +30,5 @@ logs/
 *.db-journal
 *.db-wal
 *.db-shm
+
+.env.hostinger

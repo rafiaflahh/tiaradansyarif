@@ -11,6 +11,7 @@ import { Tags } from './collections/Tags'
 import { Rsvps } from './collections/Rsvps'
 import { GuestWishes } from './collections/GuestWishes'
 import { Guests } from './collections/Guests'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -37,6 +38,7 @@ export default buildConfig({
       url: process.env.DATABASE_URI || 'file:./wedding-invitation.db',
     },
     push: true,
+    prodMigrations: migrations,
   }),
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
