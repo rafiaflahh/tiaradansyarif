@@ -32,3 +32,5 @@ logs/
 *.db-shm
 
 .env.hostinger
+
+wed.zip
