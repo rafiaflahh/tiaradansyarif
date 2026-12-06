@@ -159,7 +159,7 @@ async function requireAdmin() {
 }
 
 export async function getGuestBySlug(slug: string): Promise<GuestInvitation | null> {
-  const clean = cleanText(slug, 120).toLowerCase()
+  const clean = cleanText(slug, 120)
   if (!clean) return null
 
   try {
@@ -167,11 +167,14 @@ export async function getGuestBySlug(slug: string): Promise<GuestInvitation | nu
     const result = await payload.find({
       collection: 'guests' as any,
       depth: 0,
-      limit: 1,
+      limit: 10,
       overrideAccess: true,
       where: { slug: { like: clean } },
     })
-    const doc = result.docs[0] as any
+    const cleanLower = clean.toLowerCase()
+    const doc = (result.docs as any[]).find(
+      (d) => String(d.slug || '').toLowerCase() === cleanLower,
+    )
     if (!doc) return null
     return {
       name: String(doc.name || ''),
@@ -185,7 +188,7 @@ export async function getGuestBySlug(slug: string): Promise<GuestInvitation | nu
 }
 
 export async function redeemBarcode(token: string): Promise<RedeemState> {
-  const clean = cleanText(token, 120).toLowerCase()
+  const clean = cleanText(token, 120)
   if (!clean) return { success: false, message: 'Token tidak boleh kosong.' }
 
   const auth = await requireAdmin()
@@ -203,7 +206,7 @@ export async function redeemBarcode(token: string): Promise<RedeemState> {
       user,
       where: {
         or: [
-          { slug: { like: clean } },
+          { slug: { equals: clean } },
           ...(normalizedCode ? [{ code: { equals: normalizedCode } }] : []),
         ],
       },
